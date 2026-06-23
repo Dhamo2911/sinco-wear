@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>COZA Store – E-Commerce</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#fff;
+      color:#222;
+    }
+
+    a{text-decoration:none;color:inherit}
+
+    /* ================= TOP BAR ================= */
+    .top-bar{
+      background:#222;
+      color:#fff;
+      font-size:13px;
+      padding:8px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .top-bar span{
+      opacity:.9;
+    }
+
+    /* ================= HEADER ================= */
+    header{
+      padding:18px 40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid #eee;
+      position:sticky;
+      top:0;
+      background:#fff;
+      z-index:100;
+    }
+
+    .logo{
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:30px;
+      font-weight:500;
+    }
+
+    nav li:hover{
+      color:#717fe0;
+      cursor:pointer;
+    }
+
+    .icons{
+      display:flex;
+      gap:20px;
+      font-size:18px;
+    }
+
+    .icons i{
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .icons i:hover{
+      color:#717fe0;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      padding:80px 60px;
+      background:#c5c2c2;
+      min-height:80vh;
+    }
+
+    .hero-text h5{
+      font-weight:400;
+      letter-spacing:2px;
+      margin-bottom:15px;
+    }
+
+    .hero-text h1{
+      font-size:52px;
+      font-weight:700;
+      line-height:1.2;
+      margin-bottom:25px;
+    }
+
+    .hero-text button{
+      padding:14px 34px;
+      border:none;
+      border-radius:25px;
+      background:#717fe0;
+      color:#fff;
+      font-size:15px;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .hero-text button:hover{
+      background:#222;
+    }
+
+    .hero-img img{
+      width:100%;
+      max-width:420px;
+      margin:auto;
+      display:block;
+      height: 470px;
+    }
+
+    /* ================= CATEGORY SECTION ================= */
+    .categories{
+      padding:80px 60px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .category-card{
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+    }
+
+    .category-card img{
+      width:100%;
+      transition:.5s;
+      height: 350px;
+    }
+
+    .category-card:hover img{
+      transform:scale(1.1);
+    }
+
+    .category-info{
+      position:absolute;
+      bottom:25px;
+      left:25px;
+      color:#fff;
+    }
+
+    .category-info h3{
+      font-size:24px;
+      font-weight:600;
+    }
+
+    .category-info span{
+      font-size:14px;
+      opacity:.9;
+    }
+
+    /* ================= PRODUCT OVERVIEW ================= */
+    .products{
+      padding:60px;
+    }
+
+    .products h2{
+      font-size:32px;
+      margin-bottom:40px;
+    }
+
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      border:1px solid #eee;
+      padding:15px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .product-card img{
+      width:100%;
+      transition:.4s;
+      height: 200px;
+    }
+
+    .product-card:hover img{
+      transform:scale(1.05);
+    }
+
+    .product-card h4{
+      margin:15px 0 5px;
+      font-size:15px;
+      font-weight:500;
+    }
+
+    .product-card span{
+      font-weight:600;
+    }
+
+    .add-cart{
+      position:absolute;
+      bottom:-50px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#717fe0;
+      color:#fff;
+      padding:8px 18px;
+      border-radius:20px;
+      font-size:13px;
+      transition:.4s;
+      cursor:pointer;
+    }
+
+    .product-card:hover .add-cart{
+      bottom:20px;
+    }
+
+    /* ================= FOOTER ================= */
+    footer{
+      background:#222;
+      color:#ccc;
+      padding:50px 60px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:40px;
+    }
+
+    footer h4{
+      color:#fff;
+      margin-bottom:15px;
+    }
+
+    footer p,footer li{
+      font-size:14px;
+      line-height:1.8;
+      list-style:none;
+      cursor:pointer;
+    }
+
+    footer li:hover{
+      color:#fff;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media(max-width:900px){
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text{
+        margin-bottom:40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span>Free shipping for standard order over ₹699</span>
+    <span>Help & FAQs | My Account | USD</span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">SINCO WEARS</div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="icons">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <i class="fa-solid fa-heart"></i>
+      <i class="fa-solid fa-bag-shopping"></i>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h5>Men Collection</h5>
+      <h1>NEW ARRIVALS</h1>
+      <button><a href="shop.html">SHOP NOW</a></button>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://uicore.pro/templates/ziva/wp-content/uploads/sites/58/2024/10/ziva-p-4-2-433x650.webp" alt="Model">
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories">
+    <div class="category-card">
+      <a href="shop.html">
+      <img src="https://images.pexels.com/photos/2584269/pexels-photo-2584269.jpeg?cs=srgb&dl=pexels-alipazani-2584269.jpg&fm=jpg">
+      <div class="category-info">
+        <h3>Women</h3>
+        <span>Spring Collection</span>
+      </div>
+      </a>
+    </div>
+
+    <div class="category-card">
+      <a href="shop.html">
+      <img src="https://ae01.alicdn.com/kf/S0ba91377c1f54b7ca65031065908d5cdC.jpg">
+      <div class="category-info">
+        <h3>Men</h3>
+        <span>Spring Collection</span>
+      </div>
+      </a>
+    </div>
+
+    <div class="category-card">
+      <a href="shop.html">
+      <img src="https://www.fashionsfinest.com/images/2020/Blog_Pictures/The_Complete_Guide_to_Mens_Accessories_result.jpg">
+      <div class="category-info">
+        <h3>Accessories</h3>
+        <span>New Trend</span>
+      </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products">
+    <h2>Product Overview</h2>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://cdn.shopify.com/s/files/1/0526/8658/6018/files/RolexDJ_1990s_1024x1024.png?v=1655385955">
+        <h4>Classic Watch</h4>
+        <span>₹79.00</span>
+        <div class="add-cart">Add to Cart</div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://wrogn.com/cdn/shop/files/WVJK9901S.webp?v=1760318263">
+        <h4>Leather Jacket</h4>
+        <span>₹149.00</span>
+        <div class="add-cart">Add to Cart</div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/2025/SEPTEMBER/10/5EXeYPYX_cd167b3144ca4fdcb006677807439a3f.jpg">
+        <h4>Sport Shoes</h4>
+        <span>₹99.00</span>
+        <div class="add-cart">Add to Cart</div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2024/AUGUST/28/HaYiPOCB_9ff0b98de7094883b804935692f9aa81.jpg">
+        <h4>Backpack</h4>
+        <span>₹89.00</span>
+        <div class="add-cart">Add to Cart</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <h4>Categories</h4>
+      <p>Women</p>
+      <p>Men</p>
+      <p>Accessories</p>
+    </div>
+
+    <div>
+      <h4>Help</h4>
+      <p>Track Order</p>
+      <p>Returns</p>
+      <p>Shipping</p>
+    </div>
+
+    <div>
+      <h4>Get in Touch</h4>
+      <p>Any questions? Let us know in store or call us.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
